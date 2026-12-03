@@ -5,9 +5,9 @@ public class AppConfig {
     public static final boolean USE_PRODUCTION = false;
 
     // FAT 环境配置
-    private static final String FAT_OP_APP_ID = "2071435303700652034";
-    private static final String FAT_OP_APP_KEY = "P9vaelwdulzfKoZFmaQAICVFmEsbRAlm";
-    private static final String FAT_OP_SELECTION_ID = "2109958437529444353";
+    private static final String FAT_OP_APP_ID = "2084620188518096898";
+    private static final String FAT_OP_APP_KEY = "BA6hnFjzWVxrqlS2BEuqYAhQngeEsfs2";
+    private static final String FAT_OP_SELECTION_ID = "2104843454235795457";
 
     // 正式环境配置
     private static final String PRODUCTION_OP_APP_ID = "2116098331538018305";

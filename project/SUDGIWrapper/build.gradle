@@ -34,7 +34,6 @@ dependencies {
     // 如果需要上架Google Play，需要修改引入的SDK类型，参考文档：https://github.com/SUD-GLOBAL/sud-gi-android
     // // If you need to publish on Google Play, you must modify the type of SDK imported. Refer to the documentation：https://github.com/SUD-GLOBAL/sud-gi-android
     api "global.sud.gi:SUDGI-static:${sudSdkVersion}"
-//    api "global.sud.gi:SUDGI:${sudSdkVersion}"
 
 //    可选：为游戏运行时提供 MP3 编码能力
 //    implementation "global.sud.gi:SUDGI-shine:${sudSdkVersion}"
