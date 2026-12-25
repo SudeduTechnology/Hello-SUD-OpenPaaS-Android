@@ -24,7 +24,7 @@
     <string name="room_number">Số phòng</string>
     <string name="exit_room">Rời phòng</string>
     <string name="main_gi_game">Trò chơi GI</string>
-    <string name="main_op">Trò chơi OpenPaas</string>
+    <string name="main_op">Trò chơi OpenPaaS</string>
     <string name="op_initializing_sdk">Đang khởi tạo dịch vụ trò chơi…</string>
     <string name="op_preparing_account">Đang chuẩn bị tài khoản trò chơi…</string>
     <string name="op_loading_games">Đang tải danh sách trò chơi…</string>
@@ -34,7 +34,7 @@
     <string name="op_login_failed">Đăng nhập tài khoản trò chơi thất bại (%1$d)</string>
     <string name="op_game_list_failed">Tải danh sách trò chơi thất bại (%1$d)</string>
     <string name="op_game_icon">Biểu tượng trò chơi</string>
-    <string name="op_game_title">Trò chơi OpenPaas</string>
+    <string name="op_game_title">Trò chơi OpenPaaS</string>
     <string name="op_game_loading">Đang vào trò chơi…</string>
     <string name="op_game_loading_progress">Đang tải trò chơi %1$d%%</string>
     <string name="op_game_start_failed">Không thể vào trò chơi (%1$d)</string>

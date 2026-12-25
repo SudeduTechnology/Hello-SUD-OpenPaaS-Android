@@ -24,7 +24,7 @@
     <string name="room_number">Nomor ruang</string>
     <string name="exit_room">Keluar dari ruang</string>
     <string name="main_gi_game">Game GI</string>
-    <string name="main_op">Game OpenPaas</string>
+    <string name="main_op">Game OpenPaaS</string>
     <string name="op_initializing_sdk">Menginisialisasi layanan game…</string>
     <string name="op_preparing_account">Menyiapkan akun game…</string>
     <string name="op_loading_games">Memuat daftar game…</string>
@@ -34,7 +34,7 @@
     <string name="op_login_failed">Gagal masuk ke akun game (%1$d)</string>
     <string name="op_game_list_failed">Gagal memuat daftar game (%1$d)</string>
     <string name="op_game_icon">Ikon game</string>
-    <string name="op_game_title">Game OpenPaas</string>
+    <string name="op_game_title">Game OpenPaaS</string>
     <string name="op_game_loading">Memasuki game…</string>
     <string name="op_game_loading_progress">Memuat game %1$d%%</string>
     <string name="op_game_start_failed">Tidak dapat memasuki game (%1$d)</string>

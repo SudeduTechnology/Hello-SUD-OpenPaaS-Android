@@ -24,7 +24,7 @@
     <string name="room_number">หมายเลขห้อง</string>
     <string name="exit_room">ออกจากห้อง</string>
     <string name="main_gi_game">เกม GI</string>
-    <string name="main_op">เกม OpenPaas</string>
+    <string name="main_op">เกม OpenPaaS</string>
     <string name="op_initializing_sdk">กำลังเริ่มต้นบริการเกม…</string>
     <string name="op_preparing_account">กำลังเตรียมบัญชีเกม…</string>
     <string name="op_loading_games">กำลังโหลดรายการเกม…</string>
@@ -34,7 +34,7 @@
     <string name="op_login_failed">เข้าสู่ระบบบัญชีเกมไม่สำเร็จ (%1$d)</string>
     <string name="op_game_list_failed">โหลดรายการเกมไม่สำเร็จ (%1$d)</string>
     <string name="op_game_icon">ไอคอนเกม</string>
-    <string name="op_game_title">เกม OpenPaas</string>
+    <string name="op_game_title">เกม OpenPaaS</string>
     <string name="op_game_loading">กำลังเข้าเกม…</string>
     <string name="op_game_loading_progress">กำลังโหลดเกม %1$d%%</string>
     <string name="op_game_start_failed">ไม่สามารถเข้าเกมได้ (%1$d)</string>

@@ -24,7 +24,7 @@
     <string name="room_number">Número da sala</string>
     <string name="exit_room">Sair da sala</string>
     <string name="main_gi_game">Jogo GI</string>
-    <string name="main_op">Jogo OpenPaas</string>
+    <string name="main_op">Jogo OpenPaaS</string>
     <string name="op_initializing_sdk">Inicializando serviço de jogos…</string>
     <string name="op_preparing_account">Preparando conta de jogo…</string>
     <string name="op_loading_games">Carregando jogos…</string>
@@ -34,7 +34,7 @@
     <string name="op_login_failed">Falha ao entrar na conta de jogo (%1$d)</string>
     <string name="op_game_list_failed">Falha ao carregar a lista de jogos (%1$d)</string>
     <string name="op_game_icon">Ícone do jogo</string>
-    <string name="op_game_title">Jogo OpenPaas</string>
+    <string name="op_game_title">Jogo OpenPaaS</string>
     <string name="op_game_loading">Entrando no jogo…</string>
     <string name="op_game_loading_progress">Carregando jogo %1$d%%</string>
     <string name="op_game_start_failed">Não foi possível entrar no jogo (%1$d)</string>

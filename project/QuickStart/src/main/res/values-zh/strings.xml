@@ -24,7 +24,7 @@
     <string name="room_number">房号</string>
     <string name="exit_room">退出房间</string>
     <string name="main_gi_game">GI 游戏</string>
-    <string name="main_op">OpenPaas 游戏</string>
+    <string name="main_op">OpenPaaS 游戏</string>
     <string name="op_initializing_sdk">正在初始化游戏服务…</string>
     <string name="op_preparing_account">正在准备游戏账号…</string>
     <string name="op_loading_games">正在加载游戏列表…</string>
@@ -34,7 +34,7 @@
     <string name="op_login_failed">游戏账号登录失败（%1$d）</string>
     <string name="op_game_list_failed">游戏列表加载失败（%1$d）</string>
     <string name="op_game_icon">游戏图标</string>
-    <string name="op_game_title">OpenPaas 游戏</string>
+    <string name="op_game_title">OpenPaaS 游戏</string>
     <string name="op_game_loading">正在进入游戏…</string>
     <string name="op_game_loading_progress">游戏加载中 %1$d%%</string>
     <string name="op_game_start_failed">进入游戏失败（%1$d）</string>

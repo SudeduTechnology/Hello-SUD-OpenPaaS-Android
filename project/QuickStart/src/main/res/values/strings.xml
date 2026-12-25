@@ -25,7 +25,7 @@
     <string name="exit_room">Leave room</string>
 
     <string name="main_gi_game">GI Game</string>
-    <string name="main_op">OpenPaas Game</string>
+    <string name="main_op">OpenPaaS Game</string>
     <string name="op_initializing_sdk">Initializing game service…</string>
     <string name="op_preparing_account">Preparing game account…</string>
     <string name="op_loading_games">Loading games…</string>
@@ -35,7 +35,7 @@
     <string name="op_login_failed">Game account login failed (%1$d)</string>
     <string name="op_game_list_failed">Game list loading failed (%1$d)</string>
     <string name="op_game_icon">Game icon</string>
-    <string name="op_game_title">OpenPaas Game</string>
+    <string name="op_game_title">OpenPaaS Game</string>
     <string name="op_game_loading">Entering game…</string>
     <string name="op_game_loading_progress">Loading game %1$d%%</string>
     <string name="op_game_start_failed">Unable to enter game (%1$d)</string>
