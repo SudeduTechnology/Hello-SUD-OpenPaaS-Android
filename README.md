@@ -31,7 +31,7 @@ The paths share selected host capabilities from `SUDGIWrapper`, but use differen
 - compileSdk 36, targetSdk 36, and minSdk 26
 - Java 8 source compatibility
 
-The shared SDK version is declared in `project/SUDGIWrapper/build.gradle`; the current value is `3.0.0`.
+The shared SDK version is declared in `project/SUDGIWrapper/build.gradle`; the current value is `3.2.0`.
 
 ## Run the demo
 
@@ -82,7 +82,7 @@ dependencies {
 }
 ```
 
-The module includes SDK/ad-adapter dependencies, the OP `BaseGameViewModel`, and GI state wrappers.
+The module includes SDK/ad-adapter dependencies, the OP `BaseGameViewModel`, and GI state wrappers. Ensure the host project configures the SUD Maven repository (`https://nexus.sud.center/repository/maven-public/`) for the `global.sud.gi` group as in `project/build.gradle`.
 
 Before publishing to Google Play, review the SDK flavor, ad sources, and privacy configuration in `project/SUDGIWrapper/build.gradle`. Do not copy every demo ad dependency unless required.
 
@@ -103,9 +103,9 @@ The OP example covers the following flow:
 
 ```text
 project/QuickStart/src/main/java/global/sud/gi/hello/app/game/op/
-├── OPListActivity.java                 # SDK init, account setup, catalog, retry UI
+├── OPListActivity.java                 # SDK init, catalog, retry UI
 ├── OPActivity.java                     # Game screen, View mounting, lifecycle
-├── OPViewModel.java                    # userSignature and launch parameters
+├── OPViewModel.java                    # Account setup, userSignature, and launch parameters
 ├── OPWrappedClient.java                # Game-to-app host capabilities
 ├── data/                               # Local session model and storage
 ├── net/                                # Login and userSignature requests
@@ -120,24 +120,16 @@ Main layouts are `activity_op_list.xml`, `activity_op.xml`, and `item_op.xml`.
 Update `project/QuickStart/src/main/java/global/sud/gi/hello/app/base/AppConfig.java`:
 
 ```java
-public static final boolean USE_PRODUCTION = false;
-
-private static final String FAT_OP_APP_ID = "YOUR_FAT_OP_APP_ID";
-private static final String FAT_OP_APP_KEY = "YOUR_FAT_OP_APP_KEY";
-private static final String FAT_OP_SELECTION_ID = "YOUR_FAT_SELECTION_ID";
-
-private static final String PRODUCTION_OP_APP_ID = "YOUR_PRODUCTION_OP_APP_ID";
-private static final String PRODUCTION_OP_APP_KEY = "YOUR_PRODUCTION_OP_APP_KEY";
-private static final String PRODUCTION_OP_SELECTION_ID = "YOUR_PRODUCTION_SELECTION_ID";
-
+public static final String OP_APP_ID = "YOUR_OP_APP_ID";
+public static final String OP_APP_KEY = "YOUR_OP_APP_KEY";
+public static final String OP_SELECTION_ID = "YOUR_SELECTION_ID";
 public static String APP_BASE_URL = "https://your-app-server.example.com";
 ```
 
-- `USE_PRODUCTION` selects the OP credentials and SDK environment together: `false` uses FAT and `true` uses production.
-- Each environment's App ID and App Key initialize SUDOP and must match the Android app registered in that environment.
-- Each environment's selection ID scopes the catalog. An empty value uses the overload without a selection ID.
+- `OP_APP_ID` and `OP_APP_KEY` initialize SUDOP and must match the registered Android app.
+- `OP_SELECTION_ID` scopes the catalog. An empty value uses the overload without a selection ID.
 - `APP_BASE_URL` is the application's own backend address.
-- Replace demo values, verify the backend matches the selected environment, and register the production `applicationId` before release.
+- Replace demo values and register the production `applicationId` before release.
 
 ## Application backend
 
@@ -247,7 +239,7 @@ gameViewModel.switchGame(this, gameId);
 
 ```text
 check whether SUDOP.auth has already succeeded in this SDK lifecycle
-  -> if not, request a fresh userSignature and call SUDOP.auth(userSignature)
+  -> if not, restore a valid local session (or POST /api/auth/login), request a fresh userSignature, and call SUDOP.auth(userSignature)
   -> SUDOP.startGame(gameId, language, listener)
   -> mount the View from onGameViewCreated
   -> save the handle, register OPWrappedClient, and set orientation
@@ -414,7 +406,7 @@ Online documentation changes with the SDK. Use the documentation for the selecte
 
 ## OP catalog works, but game authentication fails
 
-Check `APP_BASE_URL`, App Token validity, signature App ID/user ID, `userSignature` expiry, and whether the installed `applicationId` matches the console entry.
+Check `APP_BASE_URL`, App Token validity, signature App ID/user ID, `userSignature` expiry, and whether the installed `applicationId` matches the console entry. If you changed `OP_APP_ID`, clear app data or reinstall to remove any cached session from the previous App ID.
 
 ## GI repeatedly calls the login endpoint
 

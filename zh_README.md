@@ -31,7 +31,7 @@
 - compileSdk 36、targetSdk 36、minSdk 26
 - Java 8 源码兼容级别
 
-SDK 版本统一定义在 `project/SUDGIWrapper/build.gradle`，当前为 `2.1.0`。
+SDK 版本统一定义在 `project/SUDGIWrapper/build.gradle`，当前为 `3.2.0`。
 
 ## 快速运行 Demo
 
@@ -92,6 +92,8 @@ dependencies {
 - OP 使用的 `BaseGameViewModel`；
 - GI 使用的状态机装饰器、数据模型及工具类；
 
+迁移到其他 Gradle 工程时，需参照 `project/build.gradle` 为 `global.sud.gi` 分组配置 SUD Maven 仓库（`https://nexus.sud.center/repository/maven-public/`）。
+
 如需上架 Google Play，请先按业务需要检查 `project/SUDGIWrapper/build.gradle` 中的 SDK 类型、广告源与隐私合规配置，不要直接照搬 Demo 的全部广告依赖。
 
 # OP（OpenPaaS）接入
@@ -111,9 +113,9 @@ OP 示例适合以下流程：
 
 ```text
 project/QuickStart/src/main/java/global/sud/gi/hello/app/game/op/
-├── OPListActivity.java                 # SDK 初始化、账号准备、游戏列表与重试
+├── OPListActivity.java                 # SDK 初始化、游戏列表与重试
 ├── OPActivity.java                     # 游戏页面、View 挂载与生命周期
-├── OPViewModel.java                    # userSignature 获取与启动参数
+├── OPViewModel.java                    # 账号准备、userSignature 获取与启动参数
 ├── OPWrappedClient.java                # 游戏调用 App 的宿主能力
 ├── data/                               # 本地会话模型与存储
 ├── net/                                # 登录和 userSignature 网络请求
@@ -134,24 +136,16 @@ project/QuickStart/src/main/res/layout/item_op.xml
 在 `project/QuickStart/src/main/java/global/sud/gi/hello/app/base/AppConfig.java` 中配置：
 
 ```java
-public static final boolean USE_PRODUCTION = false;
-
-private static final String FAT_OP_APP_ID = "YOUR_FAT_OP_APP_ID";
-private static final String FAT_OP_APP_KEY = "YOUR_FAT_OP_APP_KEY";
-private static final String FAT_OP_SELECTION_ID = "YOUR_FAT_SELECTION_ID";
-
-private static final String PRODUCTION_OP_APP_ID = "YOUR_PRODUCTION_OP_APP_ID";
-private static final String PRODUCTION_OP_APP_KEY = "YOUR_PRODUCTION_OP_APP_KEY";
-private static final String PRODUCTION_OP_SELECTION_ID = "YOUR_PRODUCTION_SELECTION_ID";
-
+public static final String OP_APP_ID = "YOUR_OP_APP_ID";
+public static final String OP_APP_KEY = "YOUR_OP_APP_KEY";
+public static final String OP_SELECTION_ID = "YOUR_SELECTION_ID";
 public static String APP_BASE_URL = "https://your-app-server.example.com";
 ```
 
-- `USE_PRODUCTION`：同时切换 OP 凭证和 SDK 环境；`false` 使用 FAT 环境，`true` 使用正式环境。
-- 各环境的 App ID、App Key 用于初始化 SUDOP，必须与对应环境控制台中的 Android 应用一致。
-- 各环境的选品 ID 用于限定游戏列表；传空字符串时调用不带选品 ID 的游戏列表接口。
+- `OP_APP_ID`、`OP_APP_KEY`：初始化 SUDOP SDK，必须与控制台中的 Android 应用一致。
+- `OP_SELECTION_ID`：选品 ID；传空字符串时调用不带选品 ID 的游戏列表接口。
 - `APP_BASE_URL`：自己的业务服务端地址。
-- Demo 参数仅用于示例；正式接入前必须替换、确认业务服务端与所选环境一致，并在控制台登记正式 `applicationId`。
+- Demo 参数仅用于示例；正式接入前必须替换，并在控制台登记正式 `applicationId`。
 
 ## 4. 对接业务服务端
 
@@ -298,7 +292,7 @@ gameViewModel.switchGame(this, gameId);
 
 ```text
 检查当前 SDK 周期内 SUDOP.auth 是否已成功
-  -> 未成功时请求最新 userSignature，并调用 SUDOP.auth(userSignature)
+  -> 未成功时恢复有效本地会话（或调用 /api/auth/login），请求最新 userSignature，并调用 SUDOP.auth(userSignature)
   -> SUDOP.startGame(gameId, language, listener)
   -> onGameViewCreated 挂载游戏 View
   -> onCreated 保存句柄、注册 OPWrappedClient、设置方向
@@ -605,7 +599,7 @@ cd project
 
 ## OP 列表能打开，但进入游戏鉴权失败
 
-依次检查 `APP_BASE_URL`、App Token 有效期、签名中的 App ID 与用户 ID、`userSignature` 有效期，以及控制台登记的 `applicationId` 是否与安装包一致。
+依次检查 `APP_BASE_URL`、App Token 有效期、签名中的 App ID 与用户 ID、`userSignature` 有效期，以及控制台登记的 `applicationId` 是否与安装包一致。如果更换了 `OP_APP_ID`，请清除应用数据或卸载重装，避免复用旧 `OP_APP_ID` 的本地会话缓存。
 
 ## GI 一直重复请求登录接口
 
