@@ -28,6 +28,13 @@ ext {
 
 allprojects {
     repositories {
+        exclusiveContent {
+            forRepository {
+                maven { url 'https://nexus.sud.center/repository/maven-public/' }
+            }
+            filter { includeGroup 'global.sud.gi' }
+        }
+        
         // region 增加阿里云云效 Maven ,加速构建
 //        maven() {
 //            url 'https://maven.aliyun.com/repository/public'

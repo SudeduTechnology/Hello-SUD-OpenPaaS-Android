@@ -1,25 +1,12 @@
 package global.sud.gi.hello.app.base;
 
 public class AppConfig {
-    /** false 使用 FAT 环境，true 使用正式环境。 */
-    public static final boolean USE_PRODUCTION = false;
-
-    // FAT 环境配置
-    private static final String FAT_OP_APP_ID = "2084620188518096898";
-    private static final String FAT_OP_APP_KEY = "BA6hnFjzWVxrqlS2BEuqYAhQngeEsfs2";
-    private static final String FAT_OP_SELECTION_ID = "2104843454235795457";
-
-    // 正式环境配置
-    private static final String PRODUCTION_OP_APP_ID = "2116098331538018305";
-    private static final String PRODUCTION_OP_APP_KEY = "lBWiEQLEV2ZO9ZkN6cqBJ60Knw9hXvev";
-    private static final String PRODUCTION_OP_SELECTION_ID = "2118625361745203201";
-
-    public static final String OP_APP_ID = USE_PRODUCTION ? PRODUCTION_OP_APP_ID : FAT_OP_APP_ID;
-    public static final String OP_APP_KEY = USE_PRODUCTION ? PRODUCTION_OP_APP_KEY : FAT_OP_APP_KEY;
-    public static final String OP_SELECTION_ID = USE_PRODUCTION
-            ? PRODUCTION_OP_SELECTION_ID
-            : FAT_OP_SELECTION_ID;
+    public static final String OP_APP_ID = "2134486389889302530";
+    public static final String OP_APP_KEY = "dUyMiJncQDrnOKAnzwtWL4El6mdExbB1";
+    public static final String OP_SELECTION_ID = "2136029811167068162";
     public static String APP_BASE_URL = "https://app.sudedu.com:17888";
+
+
 
     /** GI QuickStart 专用配置，与 OpenPaaS 配置相互独立。 */
     public static final String GI_APP_ID = "1461564080052506636";

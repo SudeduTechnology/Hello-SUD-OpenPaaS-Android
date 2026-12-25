@@ -2,7 +2,7 @@ plugins {
     id 'com.android.library'
 }
 
-def sudSdkVersion = '3.0.0'
+def sudSdkVersion = '3.2.0'
 
 android {
     compileSdkVersion 36
