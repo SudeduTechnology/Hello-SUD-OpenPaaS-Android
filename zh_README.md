@@ -31,7 +31,7 @@
 - compileSdk 36、targetSdk 36、minSdk 26
 - Java 8 源码兼容级别
 
-SDK 版本统一定义在 `project/SUDGIWrapper/build.gradle`，当前为 `3.2.0`。
+SDK 版本统一定义在 `project/SUDGIWrapper/build.gradle`，当前为 `3.3.0`。
 
 ## 快速运行 Demo
 
